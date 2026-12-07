@@ -1,0 +1,74 @@
+{
+  "model": "slushview-v0 proof (numpy MLP, not diffusion)",
+  "data": "own procedural renders only",
+  "n_train_objects": 240,
+  "n_test_objects": 40,
+  "epochs": 60,
+  "loss_first": 0.16015,
+  "loss_last": 0.0141,
+  "held_out_before": {
+    "45": {
+      "psnr": 7.94,
+      "copy_front_psnr": 18.52
+    },
+    "90": {
+      "psnr": 7.99,
+      "copy_front_psnr": 18.36
+    },
+    "135": {
+      "psnr": 7.87,
+      "copy_front_psnr": 16.16
+    },
+    "180": {
+      "psnr": 8.0,
+      "copy_front_psnr": 18.1
+    },
+    "225": {
+      "psnr": 7.95,
+      "copy_front_psnr": 16.81
+    },
+    "270": {
+      "psnr": 8.07,
+      "copy_front_psnr": 18.69
+    },
+    "315": {
+      "psnr": 8.03,
+      "copy_front_psnr": 19.12
+    }
+  },
+  "held_out_after": {
+    "45": {
+      "psnr": 18.7,
+      "copy_front_psnr": 18.52
+    },
+    "90": {
+      "psnr": 19.06,
+      "copy_front_psnr": 18.36
+    },
+    "135": {
+      "psnr": 18.25,
+      "copy_front_psnr": 16.16
+    },
+    "180": {
+      "psnr": 19.33,
+      "copy_front_psnr": 18.1
+    },
+    "225": {
+      "psnr": 18.7,
+      "copy_front_psnr": 16.81
+    },
+    "270": {
+      "psnr": 19.18,
+      "copy_front_psnr": 18.69
+    },
+    "315": {
+      "psnr": 18.81,
+      "copy_front_psnr": 19.12
+    }
+  },
+  "mean_psnr_after": 18.86,
+  "mean_copy_front_psnr": 17.97,
+  "weights": "slushview-proof/slushview-proof-weights.npz",
+  "seconds": 111.4,
+  "commercial_ok": true
+}
