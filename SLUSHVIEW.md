@@ -123,3 +123,20 @@ runner integration, NOT view quality vs Zero123++/Wonder3D.
   provenance, MIT-style own licence decision is Gary's.
 - Until stage 1 beats Wonder3D on held-out own renders, Wonder3D
   MIT stays the commercial route and SlushView stays scaffold.
+
+## CNN stage (measured 2026-12-07, CPU)
+Dataset v2 (`render2.py`: assembly/character/vehicle/totem, own only)
++ UNet CNN (`cnn.py`, 1.89M params, front -> 8 colour+normal views,
+one pass). Stage A 1200 obj/20ep + stage B 2000 obj/20ep fine-tune,
+64px, VM CPU. Held-out 200 own objects: **mean colour PSNR 20.72 vs
+copy-front 15.15 (+5.57 dB), exact back 22.41 vs 18.24 (+4.17)**,
+normal PSNR ~20.8 mean, 29.5ms/tile CPU, 7.58MB weights.
+Avatar reference benchmark (`benchmark.py`, same front as Zero123++
+tile): fuse, exact back, colour dist 0.16 (Zero123++ 0.058, proof
+0.363), height 0.90 (0.98 / 0.63), detail 0.41 (0.97 / 0.25),
+pairwise PSNR 12.38 (12.20 / 51.99 collapsed), saturation 0.08.
+Verdict: structure/latency/licence beat Zero123++; view quality does
+NOT match yet — detail/saturation/colour are the gap. Pool diffusion
+stages (TRAINING.md) + Gary asset renders are the path; CNN is the
+CPU student shape and current local route. Runner prefers CNN
+weights, provenance labelled.

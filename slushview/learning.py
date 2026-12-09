@@ -21,7 +21,7 @@ Navi observer-only: the ledger observes runs, never mutates them.
 """
 import hashlib, json, os, time
 
-SIGNAL_ONLY = {"zero123plus-v1.2", "hunyuan3d-2mv", "trellis2"}
+SIGNAL_ONLY = {"zero123plus-v1.2", "hunyuan3d-2mv", "trellis2", "triposr"}
 PIXEL_OK = {"wonder3d", "slushview-v0", "own-render", "uploaded"}
 
 def gate(model):
@@ -70,12 +70,14 @@ class LearningLedger:
         return card
 
     def training_cards(self):
-        """Cards whose pixels may train SlushView (gate passed)."""
-        if not os.path.exists(self.path):
+        """Cards whose pixels may train SlushView. Gate is RE-DERIVED
+        from the model name and the chain must verify — a tampered
+        stored gate field can never admit NC pixels (audit 2026-12-07)."""
+        if not os.path.exists(self.path) or not self.verify_chain():
             return []
         return [c for c in (json.loads(l) for l in open(self.path)
                             if l.strip())
-                if c["gate"]["pixels_as_targets"]]
+                if gate(c.get("model", ""))["pixels_as_targets"]]
 
     def verify_chain(self):
         prev = "genesis"

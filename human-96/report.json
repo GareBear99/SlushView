@@ -1,0 +1,158 @@
+{
+ "audit": {
+  "data": "slushview-human/{train:135,test:40} variants of our-human.blend, 8 az x colour+normal, Cycles 4spp CPU, nipples hidden, 96px native",
+  "old_train_res": "64px (train_human.py PX=64 downscale of 96px renders)",
+  "arch": "SlushViewCNN UNet base24, 1.89M params, front->8x(colour+normal)",
+  "old_weights": "slushview-human/slushview-human.pt (7.3MB, 40ep, 264s)",
+  "diffusion_433M": "torch_model.py/train_pool.py scaffold only, never pool-trained"
+ },
+ "this_run": {
+  "px": 96,
+  "epochs": 24,
+  "train_variants": 120,
+  "val_variants": 15,
+  "test_variants": 40,
+  "init": "old 64px human weights",
+  "best_val_epoch": 23,
+  "best_val_mean_colour_psnr": 20.07,
+  "params_m": 1.89,
+  "cpu_latency_ms_per_tile_96px": 275.1,
+  "train_seconds": 1520,
+  "weights_sha256": "e8a53f52fd5a244fa2e2b96e20927a55ada3296f9767c6990f0a81cf2f983257"
+ },
+ "results": {
+  "old64_weights_at_64px_test": {
+   "colour_psnr": {
+    "45": 22.11,
+    "90": 19.88,
+    "135": 18.97,
+    "180": 19.13,
+    "225": 19.16,
+    "270": 19.98,
+    "315": 21.9
+   },
+   "copy_front_psnr": {
+    "45": 21.64,
+    "90": 18.79,
+    "135": 17.59,
+    "180": 17.4,
+    "225": 17.85,
+    "270": 19.01,
+    "315": 21.74
+   },
+   "normal_psnr": {
+    "45": 19.98,
+    "90": 19.78,
+    "135": 19.27,
+    "180": 21.11,
+    "225": 19.93,
+    "270": 19.96,
+    "315": 19.86
+   },
+   "mean_colour_psnr": 20.16,
+   "mean_normal_psnr": 19.98,
+   "mean_copy_front_psnr": 19.15,
+   "back180_psnr": 19.13
+  },
+  "old64_weights_at_96px_test_zeroshot": {
+   "colour_psnr": {
+    "45": 21.49,
+    "90": 19.26,
+    "135": 18.15,
+    "180": 18.19,
+    "225": 18.23,
+    "270": 19.36,
+    "315": 21.28
+   },
+   "copy_front_psnr": {
+    "45": 20.83,
+    "90": 18.3,
+    "135": 17.2,
+    "180": 17.04,
+    "225": 17.45,
+    "270": 18.52,
+    "315": 20.9
+   },
+   "normal_psnr": {
+    "45": 20.93,
+    "90": 20.97,
+    "135": 20.43,
+    "180": 21.9,
+    "225": 21.1,
+    "270": 20.98,
+    "315": 20.94
+   },
+   "mean_colour_psnr": 19.42,
+   "mean_normal_psnr": 21.04,
+   "mean_copy_front_psnr": 18.61,
+   "back180_psnr": 18.19
+  },
+  "new96_test": {
+   "colour_psnr": {
+    "45": 21.59,
+    "90": 19.49,
+    "135": 18.51,
+    "180": 18.68,
+    "225": 18.72,
+    "270": 19.48,
+    "315": 21.33
+   },
+   "copy_front_psnr": {
+    "45": 20.83,
+    "90": 18.3,
+    "135": 17.2,
+    "180": 17.04,
+    "225": 17.45,
+    "270": 18.52,
+    "315": 20.9
+   },
+   "normal_psnr": {
+    "45": 21.25,
+    "90": 21.32,
+    "135": 20.78,
+    "180": 22.53,
+    "225": 21.35,
+    "270": 21.59,
+    "315": 21.34
+   },
+   "mean_colour_psnr": 19.69,
+   "mean_normal_psnr": 21.45,
+   "mean_copy_front_psnr": 18.61,
+   "back180_psnr": 18.68
+  },
+  "new96_downscaled_to_64_test_mean_colour_psnr": 20.02,
+  "correct_human_single_object_96px": {
+   "old64": {
+    "per_az": {
+     "45": 34.33,
+     "90": 36.31,
+     "135": 33.74,
+     "180": 34.17,
+     "225": 32.99,
+     "270": 35.62,
+     "315": 33.45
+    },
+    "mean": 34.37
+   },
+   "new96": {
+    "per_az": {
+     "45": 37.82,
+     "90": 37.75,
+     "135": 37.06,
+     "180": 36.62,
+     "225": 36.69,
+     "270": 40.02,
+     "315": 37.63
+    },
+    "mean": 37.66
+   }
+  }
+ },
+ "limits": "Same single human model; held-out = unseen pose/proportion/light/hair combos, NOT unseen characters. 96px is native render res; 128/256px needs re-render (Blender) + retrain, not upscaling. Correct-human sheet is 1 object, indicative only. Reference human-droid-mtoon.png is EEVEE/MToon w/ floor+grey bg = domain shift vs white-bg Cycles training data; not used as input here.",
+ "caveats_added_after_visual_check": [
+  "correct_human_single_object_96px PSNR (37.66) is INFLATED: proof/correct-human-views/view_az*.png are washed-out/pale (min 0.165, skin near-white) vs front.png clear render; white-bg dominance. Do not headline it.",
+  "Normal PSNR is worse than constant-grey baseline: grey normal = 26.37 dB vs model 21.45 dB @96 test; GT normal |v| on fg = 0.437 (not unit). Normals are NOT reconstruction-grade yet.",
+  "Visual: predictions pale/washed, hair shifts black->reddish-brown, az90/270 predictions remain front-ish vs true profiles (IoU 0.45/0.48). Arms-down correct-human pose is outside T-pose-ish training variants.",
+  "Latency 275ms/tile measured under shared-CPU contention (1.5 CPU cell), not comparable to 29.5ms @64 earlier."
+ ]
+}

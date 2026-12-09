@@ -1,37 +1,23 @@
 # SlushView
 
-SlushAI's own multi-view synthesis model. One front reference in,
-8 consistent views out (azimuth every 45 degrees, exact right 90 /
-back 180 / left 270) plus normal maps — our architecture, our
-training data only, our weights. Commercial-clean by construction:
-no CC-BY-NC weights, no territory-excluded licence, no external
-dataset.
+SlushView is the multi-view model only. It is separate from SlushAI.
 
-## Why
-Zero123++ weights are non-commercial only. Wonder3D (MIT) is the
-interim commercial route in SlushAI. SlushView is the end state.
+- Input: one front reference picture.
+- Output: 8 azimuth colour views (every 45 degrees, exact right/back/left) plus normal maps, on CPU.
+- It does not make meshes, texture, feather, or topology. Those are SlushAI pipeline stages: https://github.com/GareBear99/SlushAI
+- Repo: https://github.com/GareBear99/SlushView
 
-## Status
-Scaffold + synthetic proof. Numpy proof model trained on our own
-procedural renders: held-out PSNR 18.86 vs 17.97 copy-front
-baseline, exact back 19.33 vs 18.10 (proof/proof-report.json).
-This proves the data contract and trainability, not view quality.
-Diffusion model (own VAE, cross-view attention, pose embedding,
-own reference encoder, colour+normal heads) trains in stages on
-the Colab/Kaggle pool — see SLUSHVIEW.md for architecture,
-learning ledger, and release plan.
+## First release: SlushView-Human-96
 
-## Layout
-- `slushview/config.py` — architecture/training source of truth
-- `slushview/render.py` — own procedural training-data generator
-- `slushview/model.py` — numpy proof model
-- `slushview/runner.py` — SlushAI multiview runner contract
-- `slushview/learning.py` — license-gated learning ledger
-- `slushview/train_synthetic.py` — proof training/evaluation
+Stable checkpoint, not every training change. Base-24 UNet CNN, 1.89M params, native 96px.
+Held-out colour PSNR 19.69, back-180 18.68, silhouette IoU 0.525, views 2.9s in SlushAI 72s CPU chain.
+Honest limits: pale/washed, side views front-ish, normals not reconstruction-grade.
 
-## Runner contract
-`python3 -m slushview.runner front.png outdir` writes
-`view_azNNN.png` files, same contract SlushAI's multiview
-synthesis, manifest, and consistency controller already consume.
+![Human-96 sheet](human-96/sheet.png)
+![Correct human sheet](human-96/correct-human-sheet.png)
 
-Licence: to be decided by Gary before first weights release.
+## Separation
+
+SlushView releases = model weights + view code checkpoints.
+SlushAI releases = whole pipeline. Do not mix them.
+Update both repos together when SlushView changes; preview, speeds/stats, components current.

@@ -1,0 +1,60 @@
+{
+ "old64_weights_at_96": {
+  "silhouette_iou_per_az": {
+   "45": 0.53,
+   "90": 0.327,
+   "135": 0.458,
+   "180": 0.482,
+   "225": 0.466,
+   "270": 0.44,
+   "315": 0.536
+  },
+  "mean_silhouette_iou": 0.463,
+  "normal_mean_angular_error_deg_per_az": {
+   "45": 90.4,
+   "90": 75.5,
+   "135": 63.9,
+   "180": 58.4,
+   "225": 87.1,
+   "270": 95.6,
+   "315": 49.8
+  },
+  "mean_normal_angular_error_deg": 74.4,
+  "opposite_view_width_mismatch_frac": 0.191
+ },
+ "new96_weights": {
+  "silhouette_iou_per_az": {
+   "45": 0.581,
+   "90": 0.453,
+   "135": 0.52,
+   "180": 0.556,
+   "225": 0.515,
+   "270": 0.475,
+   "315": 0.574
+  },
+  "mean_silhouette_iou": 0.525,
+  "normal_mean_angular_error_deg_per_az": {
+   "45": 90.0,
+   "90": 83.6,
+   "135": 38.5,
+   "180": 55.2,
+   "225": 87.6,
+   "270": 69.2,
+   "315": 35.7
+  },
+  "mean_normal_angular_error_deg": 65.7,
+  "opposite_view_width_mismatch_frac": 0.241
+ },
+ "downstream": {
+  "dense_topology_stage": "slushai2/mesh.py remesh + presets.py tiers (draft 300k/print_ready 2M/max 5M tris); views+normals are its evidence",
+  "texture": "separate pass (2K/8K tiers, slushai2/texture.py); 96px colour head is NOT the texture and must not be upscaled as one",
+  "nco_instant_dense_topology": "no spec/definition found in workspace/memory 2026-12-09; not implemented, not claimed; slots into remesh stage when defined",
+  "printara_gap_honest": "Printara quality = hosted multi-pass generator + dense remesh + separate 8K texture + watertight print-prep + curation. SlushView-Human 96px improves view evidence only; it does not close the generator/topology/texture gap by itself."
+ },
+ "normal_baseline": {
+  "constant_grey_normal_psnr": 26.37,
+  "model_normal_psnr_96": 21.45,
+  "gt_normal_magnitude_fg": 0.437,
+  "verdict": "normal head below trivial baseline in PSNR; angular error 65.7deg mean; do not feed dense-topology reconstruction as trusted normals yet"
+ }
+}

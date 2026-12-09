@@ -35,7 +35,8 @@ DOMAINS = ("colour", "normal")
 class Arch:
     vae_latent_channels: int = 4
     vae_downsample: int = 8            # 256px view -> 32x32 latent
-    unet_base_channels: int = 320
+    unet_base_channels: int = 256  # 320 measured 667M total (torch_model.py);
+    # 256 + VAE(96,192,384,384) + ref ViT depth6 = 433M, T4-trainable
     unet_channel_mult: tuple = (1, 2, 4, 4)
     unet_res_blocks: int = 2
     cross_view_attention: bool = True  # MV-attention across tile cells
@@ -43,7 +44,7 @@ class Arch:
     pose_embedding_dim: int = 256      # az/el/fov sinusoidal -> MLP
     ref_encoder: str = "slushview-vit-small (ours, trained from scratch)"
     ref_embedding_dim: int = 768
-    params_m_estimate: int = 420       # UNet+VAE+encoder, T4-trainable
+    params_m_estimate: int = 433  # measured, torch_model.param_counts       # UNet+VAE+encoder, T4-trainable
 
 @dataclass
 class Train:
