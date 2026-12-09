@@ -17,8 +17,10 @@ Stable checkpoint, not every training change. Base-24 UNet CNN, 1.89M params, na
 Held-out colour PSNR 19.69, back-180 18.68, silhouette IoU 0.525, views 2.9s in SlushAI 72s CPU chain.
 Honest limits: pale/washed, side views front-ish, normals not reconstruction-grade.
 
-![Human-96 sheet](human-96/sheet.png)
-![Correct human sheet](human-96/correct-human-sheet.png)
+![SlushView-Human-96 turntable](https://raw.githubusercontent.com/GareBear99/SlushView/main/preview/slushview-human96-turntable-20261209.gif)
+
+![SlushView-Human-96 preview](https://raw.githubusercontent.com/GareBear99/SlushView/main/preview/slushview-human96-preview-20261209.png)
+
 
 ## Separation
 
